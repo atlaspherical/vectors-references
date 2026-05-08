@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vectors — Quick Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #faf9f6;
+    --surface2: #efede8;
+    --ink: #1a1916;
+    --ink2: #4a4844;
+    --ink3: #8a8780;
+    --accent: #2d5be3;
+    --accent-soft: #dce6fb;
+    --green: #1a6b3a;
+    --green-soft: #d4eddd;
+    --amber: #7a4a00;
+    --amber-soft: #fdefd0;
+    --coral: #c0341a;
+    --coral-soft: #fde8e3;
+    --purple: #5a2d8a;
+    --purple-soft: #ede5f8;
+    --border: rgba(26,25,22,0.12);
+    --border-strong: rgba(26,25,22,0.22);
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    padding: 3rem 2.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .site-title {
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+
+  .site-sub {
+    font-size: 12px;
+    color: var(--ink3);
+    font-family: var(--mono);
+    font-weight: 300;
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink2);
+    cursor: pointer;
+    transition: all .15s;
+    letter-spacing: .03em;
+  }
+
+  .tab:hover { background: var(--surface2); border-color: var(--border-strong); }
+
+  .tab.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+
+  /* LAYOUT */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-intro {
+    font-size: 13px;
+    color: var(--ink3);
+    font-family: var(--mono);
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.7;
+  }
+
+  /* RULE CARDS */
+  .rules-grid {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+
+  .rule {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .75rem;
+    align-items: start;
+    transition: border-color .15s;
+  }
+
+  .rule:hover { border-color: var(--border-strong); }
+
+  .rule.pinned {
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+  }
+
+  .rule-if {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink3);
+    margin-bottom: .3rem;
+    letter-spacing: .04em;
+  }
+
+  .rule-do {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.55;
+    margin-bottom: .3rem;
+  }
+
+  .rule-sub {
+    font-size: 12.5px;
+    color: var(--ink2);
+    line-height: 1.6;
+  }
+
+  .formula {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 10px;
+    display: inline-block;
+    margin-top: .4rem;
+    color: var(--ink);
+    letter-spacing: .01em;
+  }
+
+  /* BADGES */
+  .badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 100px;
+    white-space: nowrap;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  .b-angle   { background: var(--purple-soft); color: var(--purple); }
+  .b-inter   { background: var(--green-soft);  color: var(--green); }
+  .b-dist    { background: var(--amber-soft);  color: var(--amber); }
+  .b-sys     { background: var(--accent-soft); color: var(--accent); }
+  .b-always  { background: var(--coral-soft);  color: var(--coral); }
+  .b-basic   { background: var(--surface2);    color: var(--ink2); }
+
+  /* GROUP HEADINGS */
+  .group-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--ink3);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin: 1.5rem 0 .6rem;
+  }
+
+  /* LOOKUP TABLE */
+  .lookup-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    margin-bottom: 1.5rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-family: var(--mono);
+  }
+
+  th {
+    background: var(--surface2);
+    padding: .6rem .9rem;
+    text-align: left;
+    font-weight: 500;
+    font-size: 11px;
+    color: var(--ink2);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: .65rem .9rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg); }
+
+  td.obj { color: var(--ink2); font-size: 12px; }
+  td.formula-cell {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .note-cell { font-size: 11.5px; color: var(--ink3); }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin-top: .5rem;
+  }
+
+  .checklist li {
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+    font-size: 13.5px;
+    color: var(--ink2);
+    line-height: 1.55;
+  }
+
+  .check-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 7px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    color: var(--ink3);
+  }
+
+  /* FOOTER */
+  .page-footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink3);
+  }
+
+  @media(max-width:640px){
+    header, main { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .header-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="site-title">Vectors — Quick Reference</div>
+      <div class="site-sub">identify objects → identify task → follow the rule</div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" onclick="show('always')">Always first</button>
+      <button class="tab" onclick="show('angles')">Angles</button>
+      <button class="tab" onclick="show('intersections')">Intersections</button>
+      <button class="tab" onclick="show('distances')">Distances</button>
+      <button class="tab" onclick="show('systems')">Systems</button>
+      <button class="tab" onclick="show('lookup')">Lookup table</button>
+      <button class="tab" onclick="show('basics')">Basics</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ALWAYS FIRST -->
+<div class="section active" id="always">
+  <p class="section-intro">Before every single problem — run through this checklist first. Skipping it causes most errors.</p>
+
+  <div class="group-label">Step 0 — always</div>
+  <div class="rules-grid">
+    <div class="rule pinned">
+      <div>
+        <div class="rule-if">every problem</div>
+        <div class="rule-do">Name your two objects and your task before writing anything</div>
+        <div class="rule-sub">e.g. "line ∩ plane, find intersection" — this determines which method applies</div>
+      </div>
+      <span class="badge b-always">always</span>
+    </div>
+    <div class="rule pinned">
+      <div>
+        <div class="rule-if">Cartesian form given</div>
+        <div class="rule-do">Convert to vector form first</div>
+        <div class="rule-sub">Spheres → complete the square to find centre + radius. Planes → read off normal directly. Lines → read off direction + point.</div>
+      </div>
+      <span class="badge b-always">always</span>
+    </div>
+    <div class="rule pinned">
+      <div>
+        <div class="rule-if">closest distance problem</div>
+        <div class="rule-do">Draw a diagram (except skew line cross product — that one is formula-only)</div>
+        <div class="rule-sub">You need to see what vector d is and why d·b = 0 gives you the right point</div>
+      </div>
+      <span class="badge b-always">always</span>
+    </div>
+    <div class="rule pinned">
+      <div>
+        <div class="rule-if">asked "how many intersections"</div>
+        <div class="rule-do">Set up the equation → get a quadratic → check discriminant</div>
+        <div class="rule-sub">D > 0: two points &nbsp;|&nbsp; D = 0: tangent (one point) &nbsp;|&nbsp; D &lt; 0: no intersection</div>
+      </div>
+      <span class="badge b-always">always</span>
+    </div>
+  </div>
+
+  <div class="group-label" style="margin-top:2rem">Key vector operations</div>
+  <div class="rules-grid">
+    <div class="rule">
+      <div>
+        <div class="rule-if">dot product</div>
+        <div class="rule-do">u·v = u₁v₁ + u₂v₂ + u₃v₃ = |u||v|cosθ</div>
+        <div class="rule-sub">Use for: angles, scalar projection, checking perpendicularity (u·v = 0 means ⊥)</div>
+        <div class="formula">u·v = 0 → perpendicular</div>
+      </div>
+      <span class="badge b-basic">operation</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">cross product</div>
+        <div class="rule-do">u×v = vector perpendicular to both u and v, magnitude |u||v|sinθ</div>
+        <div class="rule-sub">Use for: finding normals, skew line distance. Not commutative: u×v = −(v×u)</div>
+        <div class="formula">|u×v| = |u||v|sinθ</div>
+      </div>
+      <span class="badge b-basic">operation</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">scalar projection of u onto v</div>
+        <div class="rule-do">"How much of u runs in the direction of v" — gives a number</div>
+        <div class="formula">u·v̂ = (u·v) / |v|</div>
+      </div>
+      <span class="badge b-basic">operation</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">vector projection of u onto v</div>
+        <div class="rule-do">Scalar projection expressed as a vector (in the direction of v)</div>
+        <div class="formula">proj = (u·v / |v|²) · v</div>
+      </div>
+      <span class="badge b-basic">operation</span>
+    </div>
+  </div>
+</div>
+
+<!-- ANGLES -->
+<div class="section" id="angles">
+  <p class="section-intro">All angle methods use dot product or cross product. The only trap is line ∠ plane — you get the complement, so subtract from 90°.</p>
+
+  <div class="group-label">Choose your pair</div>
+  <div class="rules-grid">
+    <div class="rule">
+      <div>
+        <div class="rule-if">line ∠ line</div>
+        <div class="rule-do">Dot product of direction vectors b₁ and b₂</div>
+        <div class="rule-sub">May be obtuse — take acute angle if needed (subtract from 180°)</div>
+        <div class="formula">cosθ = (b₁·b₂) / (|b₁||b₂|)</div>
+      </div>
+      <span class="badge b-angle">angle</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">plane ∠ plane</div>
+        <div class="rule-do">Dot product of normal vectors n₁ and n₂</div>
+        <div class="rule-sub">Same formula as line ∠ line — just use normals instead of directions. Take acute angle.</div>
+        <div class="formula">cosθ = (n₁·n₂) / (|n₁||n₂|)</div>
+      </div>
+      <span class="badge b-angle">angle</span>
+    </div>
+    <div class="rule pinned">
+      <div>
+        <div class="rule-if">line ∠ plane — TRAP</div>
+        <div class="rule-do">Dot product of direction b and normal n gives the angle to the normal — NOT the angle to the plane</div>
+        <div class="rule-sub">Subtract from 90° to get the actual angle between line and plane</div>
+        <div class="formula">sinθ = |b·n| / (|b||n|)&nbsp;&nbsp;← use sin directly</div>
+      </div>
+      <span class="badge b-angle">angle</span>
+    </div>
+  </div>
+</div>
+
+<!-- INTERSECTIONS -->
+<div class="section" id="intersections">
+  <p class="section-intro">Each pair of object types has exactly one method. Match your pair and follow the steps.</p>
+
+  <div class="group-label">Line pairs</div>
+  <div class="rules-grid">
+    <div class="rule">
+      <div>
+        <div class="rule-if">line ∩ line</div>
+        <div class="rule-do">Equate parametric equations using different parameters (λ and μ). Solve. Verify with the 3rd component equation.</div>
+        <div class="rule-sub">If the 3rd equation is inconsistent → lines are skew (no intersection, not parallel)</div>
+      </div>
+      <span class="badge b-inter">intersect</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">line ∩ plane</div>
+        <div class="rule-do">1. Sub the line's parametric form into the plane equation &nbsp; 2. Solve for λ &nbsp; 3. Sub λ back into line to get the point</div>
+      </div>
+      <span class="badge b-inter">intersect</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">line ∩ sphere</div>
+        <div class="rule-do">1. Sub line into sphere equation &nbsp; 2. Expand → quadratic in λ &nbsp; 3. Check discriminant for number of intersections &nbsp; 4. Solve for λ → find point(s)</div>
+        <div class="formula">D = b²−4ac:  D&gt;0 → 2pts,  D=0 → tangent,  D&lt;0 → miss</div>
+      </div>
+      <span class="badge b-inter">intersect</span>
+    </div>
+  </div>
+
+  <div class="group-label">Plane pairs</div>
+  <div class="rules-grid">
+    <div class="rule">
+      <div>
+        <div class="rule-if">plane ∩ plane (line of intersection)</div>
+        <div class="rule-do">Write as augmented matrix → REF → let z = λ (free variable) → back-substitute to express x and y in terms of λ → state as vector line equation r = a + λb</div>
+      </div>
+      <span class="badge b-inter">intersect</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">plane ∩ sphere (circle of intersection)</div>
+        <div class="rule-do">1. Find foot point c: extend line from sphere centre in direction of plane's normal, find where it hits the plane &nbsp; 2. Find circle radius: r_c = √(R² − |centre−c|²) &nbsp; 3. Find two ⊥ vectors lying on the plane &nbsp; 4. State: p = c + r_c·cos(t)·u + r_c·sin(t)·v</div>
+      </div>
+      <span class="badge b-inter">intersect</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">sphere ∩ sphere</div>
+        <div class="rule-do">Rarely examined directly. Subtract sphere equations to get the plane of intersection, then treat as plane ∩ sphere.</div>
+      </div>
+      <span class="badge b-inter">intersect</span>
+    </div>
+  </div>
+</div>
+
+<!-- DISTANCES -->
+<div class="section" id="distances">
+  <p class="section-intro">Most distance problems use one of three approaches: dot product (set d⊥b), scalar projection onto a normal, or cross product for skew lines.</p>
+
+  <div class="group-label">Point as one object</div>
+  <div class="rules-grid">
+    <div class="rule">
+      <div>
+        <div class="rule-if">point → line (dot product method)</div>
+        <div class="rule-do">1. Draw diagram &nbsp; 2. Write d = (point on line + λb) − P &nbsp; 3. Set d·b = 0, solve for λ &nbsp; 4. Sub λ back, compute |d|</div>
+        <div class="rule-sub">d·b = 0 because the shortest distance is perpendicular to the line direction</div>
+      </div>
+      <span class="badge b-dist">distance</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">point → plane</div>
+        <div class="rule-do">Take any point A on the plane. Project vector AP onto the unit normal n̂.</div>
+        <div class="formula">d = |AP · n̂| = |AP · n| / |n|</div>
+      </div>
+      <span class="badge b-dist">distance</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">point → sphere</div>
+        <div class="rule-do">Distance from point to surface = distance to centre minus radius</div>
+        <div class="formula">d = |PC| − r &nbsp;(where C = sphere centre)</div>
+      </div>
+      <span class="badge b-dist">distance</span>
+    </div>
+  </div>
+
+  <div class="group-label">Line pairs</div>
+  <div class="rules-grid">
+    <div class="rule pinned">
+      <div>
+        <div class="rule-if">line ↔ line (skew) — cross product, no diagram needed</div>
+        <div class="rule-do">Take one point from each line (A from L₁, B from L₂). Cross product b₁×b₂ gives the mutual perpendicular direction. Project AB onto it.</div>
+        <div class="formula">d = |AB · (b₁×b₂)| / |b₁×b₂|</div>
+      </div>
+      <span class="badge b-dist">distance</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">line ↔ plane (parallel)</div>
+        <div class="rule-do">Pick any point on the line. Use point → plane formula.</div>
+      </div>
+      <span class="badge b-dist">distance</span>
+    </div>
+  </div>
+
+  <div class="group-label">Plane & sphere pairs</div>
+  <div class="rules-grid">
+    <div class="rule">
+      <div>
+        <div class="rule-if">plane ↔ plane (parallel)</div>
+        <div class="rule-do">Pick any point on one plane. Use point → plane formula on the other plane.</div>
+      </div>
+      <span class="badge b-dist">distance</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">sphere ↔ plane (tangent check)</div>
+        <div class="rule-do">Find distance from sphere centre to plane. If distance = r → tangent. Used for "find k such that tangent" questions.</div>
+        <div class="rule-sub">Method 1: point → plane formula. Method 2: extend line from centre in normal direction, find distance to plane, subtract r.</div>
+      </div>
+      <span class="badge b-dist">distance</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">sphere ↔ sphere</div>
+        <div class="rule-do">Distance between surfaces = distance between centres minus both radii</div>
+        <div class="formula">d = |C₁C₂| − r₁ − r₂</div>
+      </div>
+      <span class="badge b-dist">distance</span>
+    </div>
+  </div>
+</div>
+
+<!-- SYSTEMS -->
+<div class="section" id="systems">
+  <p class="section-intro">Systems of Linear Equations (SoLE) via Gaussian Elimination. Most commonly appears as 3 planes, or to find a line of intersection.</p>
+
+  <div class="group-label">Process</div>
+  <div class="rules-grid">
+    <div class="rule">
+      <div>
+        <div class="rule-if">step 1</div>
+        <div class="rule-do">Write as augmented matrix — coefficients | constants</div>
+        <div class="rule-sub">Columns = x, y, z. Rows = equations.</div>
+      </div>
+      <span class="badge b-sys">SoLE</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">step 2</div>
+        <div class="rule-do">Row reduce to Row Echelon Form (REF) — zeros below the main diagonal</div>
+        <div class="rule-sub">CAS shortcut: Matrix → Calculation → ref()</div>
+      </div>
+      <span class="badge b-sys">SoLE</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">step 3 — read the last row [0 0 a | b]</div>
+        <div class="rule-do">a ≠ 0 → unique solution &nbsp;|&nbsp; a = 0, b ≠ 0 → no solution &nbsp;|&nbsp; a = 0, b = 0 → infinitely many (let z = λ)</div>
+      </div>
+      <span class="badge b-sys">SoLE</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">step 4 — back substitution</div>
+        <div class="rule-do">Start from bottom row, work up. Substitute known values into each row above.</div>
+      </div>
+      <span class="badge b-sys">SoLE</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">infinite solutions (line of intersection)</div>
+        <div class="rule-do">Let z = λ. Express y and x in terms of λ. State as vector line: r = a + λd</div>
+      </div>
+      <span class="badge b-sys">SoLE</span>
+    </div>
+  </div>
+
+  <div class="group-label">Geometric meaning</div>
+  <div class="rules-grid">
+    <div class="rule">
+      <div>
+        <div class="rule-if">unique solution</div>
+        <div class="rule-do">3 planes intersect at a single point</div>
+      </div>
+      <span class="badge b-sys">geometry</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">no solution</div>
+        <div class="rule-do">Planes form a triangular prism (top view: triangle) OR two are parallel and distinct</div>
+      </div>
+      <span class="badge b-sys">geometry</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">infinitely many solutions</div>
+        <div class="rule-do">All 3 planes share a common line (top view: lines through one point) OR two planes are identical</div>
+      </div>
+      <span class="badge b-sys">geometry</span>
+    </div>
+  </div>
+</div>
+
+<!-- LOOKUP TABLE -->
+<div class="section" id="lookup">
+  <p class="section-intro">Quick reference — two objects, one task. Find your row, read the method and formula.</p>
+
+  <div class="lookup-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Object A</th>
+          <th>Object B</th>
+          <th>Task</th>
+          <th>Method / Formula</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="obj">line</td>
+          <td class="obj">line</td>
+          <td>angle</td>
+          <td class="formula-cell">cosθ = (b₁·b₂)/(|b₁||b₂|)</td>
+          <td class="note-cell">Take acute angle</td>
+        </tr>
+        <tr>
+          <td class="obj">line</td>
+          <td class="obj">plane</td>
+          <td>angle</td>
+          <td class="formula-cell">sinθ = |b·n|/(|b||n|)</td>
+          <td class="note-cell">Uses sin, not cos</td>
+        </tr>
+        <tr>
+          <td class="obj">plane</td>
+          <td class="obj">plane</td>
+          <td>angle</td>
+          <td class="formula-cell">cosθ = (n₁·n₂)/(|n₁||n₂|)</td>
+          <td class="note-cell">Take acute angle</td>
+        </tr>
+        <tr>
+          <td class="obj">line</td>
+          <td class="obj">line</td>
+          <td>intersection</td>
+          <td class="formula-cell">equate with λ, μ → solve system</td>
+          <td class="note-cell">Verify 3rd component</td>
+        </tr>
+        <tr>
+          <td class="obj">line</td>
+          <td class="obj">plane</td>
+          <td>intersection</td>
+          <td class="formula-cell">sub line into plane → solve λ</td>
+          <td class="note-cell">Sub λ back for point</td>
+        </tr>
+        <tr>
+          <td class="obj">line</td>
+          <td class="obj">sphere</td>
+          <td>intersection</td>
+          <td class="formula-cell">sub line into sphere → quadratic in λ</td>
+          <td class="note-cell">Discriminant for count</td>
+        </tr>
+        <tr>
+          <td class="obj">plane</td>
+          <td class="obj">plane</td>
+          <td>intersection</td>
+          <td class="formula-cell">augmented matrix → REF → let z=λ</td>
+          <td class="note-cell">Result is a line</td>
+        </tr>
+        <tr>
+          <td class="obj">plane</td>
+          <td class="obj">sphere</td>
+          <td>intersection</td>
+          <td class="formula-cell">find foot c, r_c=√(R²−|Cc|²), parametrise</td>
+          <td class="note-cell">Result is a circle</td>
+        </tr>
+        <tr>
+          <td class="obj">point</td>
+          <td class="obj">line</td>
+          <td>distance</td>
+          <td class="formula-cell">d = (a+λb)−P, set d·b=0, solve λ</td>
+          <td class="note-cell">Draw diagram</td>
+        </tr>
+        <tr>
+          <td class="obj">point</td>
+          <td class="obj">plane</td>
+          <td>distance</td>
+          <td class="formula-cell">|AP·n| / |n|</td>
+          <td class="note-cell">A = any point on plane</td>
+        </tr>
+        <tr>
+          <td class="obj">point</td>
+          <td class="obj">sphere</td>
+          <td>distance</td>
+          <td class="formula-cell">|PC| − r</td>
+          <td class="note-cell">—</td>
+        </tr>
+        <tr>
+          <td class="obj">line</td>
+          <td class="obj">line (skew)</td>
+          <td>distance</td>
+          <td class="formula-cell">|AB·(b₁×b₂)| / |b₁×b₂|</td>
+          <td class="note-cell">No diagram needed</td>
+        </tr>
+        <tr>
+          <td class="obj">plane</td>
+          <td class="obj">plane (∥)</td>
+          <td>distance</td>
+          <td class="formula-cell">point → plane formula</td>
+          <td class="note-cell">Pick any point on one</td>
+        </tr>
+        <tr>
+          <td class="obj">sphere</td>
+          <td class="obj">plane</td>
+          <td>distance</td>
+          <td class="formula-cell">dist(centre, plane) − r</td>
+          <td class="note-cell">0 = tangent</td>
+        </tr>
+        <tr>
+          <td class="obj">sphere</td>
+          <td class="obj">sphere</td>
+          <td>distance</td>
+          <td class="formula-cell">|C₁C₂| − r₁ − r₂</td>
+          <td class="note-cell">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- BASICS -->
+<div class="section" id="basics">
+  <p class="section-intro">Standard forms for each object type. Getting these wrong downstream makes everything else wrong.</p>
+
+  <div class="group-label">Object forms</div>
+  <div class="rules-grid">
+    <div class="rule">
+      <div>
+        <div class="rule-if">line — vector form</div>
+        <div class="rule-do">r = a + λb</div>
+        <div class="rule-sub">a = any point on the line &nbsp;|&nbsp; b = direction vector &nbsp;|&nbsp; λ = scalar parameter</div>
+      </div>
+      <span class="badge b-basic">form</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">plane — vector (normal) form</div>
+        <div class="rule-do">r · n = a · n = d</div>
+        <div class="rule-sub">n = normal vector &nbsp;|&nbsp; a = any point on the plane &nbsp;|&nbsp; d = constant</div>
+        <div class="formula">To find n: cross product of two vectors lying in the plane</div>
+      </div>
+      <span class="badge b-basic">form</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">sphere — vector form</div>
+        <div class="rule-do">|r − a|² = k² &nbsp; where a = centre, k = radius</div>
+        <div class="rule-sub">From Cartesian: complete the square on x, y, z separately. E.g. x²+y²+z²+2x−4y = 4 → (x+1)²+(y−2)²+z² = 9</div>
+      </div>
+      <span class="badge b-basic">form</span>
+    </div>
+    <div class="rule">
+      <div>
+        <div class="rule-if">parametric → Cartesian</div>
+        <div class="rule-do">Eliminate the parameter λ by expressing x, y, z from the parametric equations and combining</div>
+        <div class="rule-sub">Most common in exam: convert parametric line to Cartesian for substitution</div>
+      </div>
+      <span class="badge b-basic">form</span>
+    </div>
+  </div>
+
+  <div class="group-label">Moving objects</div>
+  <div class="rules-grid">
+    <div class="rule">
+      <div>
+        <div class="rule-if">collision / overlap question</div>
+        <div class="rule-do">Use different parameters for each object (s and t, not both λ). Check if a common solution exists with t > 0.</div>
+        <div class="rule-sub">If negative or no solution → paths don't overlap at the same time</div>
+        <div class="formula">v_relative = v_B − v_A</div>
+      </div>
+      <span class="badge b-basic">moving</span>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
